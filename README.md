@@ -170,6 +170,28 @@ To stop the stack:
 docker compose down
 ```
 
+## Deploy to Render
+
+The repository includes a `render.yaml` Blueprint, so Render can build and start the Docker app.
+
+1. Create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
+2. Create a database user and allow network access from `0.0.0.0/0` for Render.
+3. Copy the Atlas connection string and replace `<password>` with the database user's password.
+4. In Render, select **New > Blueprint** and connect this GitHub repository.
+5. Render will create the `scriptwriter` Web Service and request the `MONGO_URI` value.
+6. Paste the Atlas connection string into `MONGO_URI`.
+
+Render's free web tier uses the following settings:
+
+```text
+Runtime: Docker
+Health check: /api/health
+Port: 5000
+Region: closest to the MongoDB cluster
+```
+
+Redis is optional. The application automatically reports Redis as unavailable and continues to work without `REDIS_URL`.
+
 ## API overview
 
 | Method | Endpoint | Purpose |
